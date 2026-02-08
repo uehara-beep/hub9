@@ -105,8 +105,6 @@ html,body{height:100%;font-family:'Noto Sans JP','Sora',sans-serif;background:#0
 .intro-bio strong{color:var(--or);font-weight:600}
 .mq{color:var(--w30);font-size:12px;font-style:italic}
 .mh{color:var(--or);font-weight:600}
-.ws-badge{display:inline-block;background:rgba(255,107,0,0.15);color:var(--or);font-size:10px;padding:2px 8px;border-radius:8px;margin-bottom:4px;animation:wsPulse 1.5s ease infinite}
-@keyframes wsPulse{0%,100%{opacity:.6}50%{opacity:1}}
 .ptags{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:12px}
 .ptag{padding:4px 11px;background:var(--or-dim);border:1px solid rgba(255,122,0,.12);border-radius:18px;font-size:10px;color:var(--or)}
 .r{display:flex;gap:10px;max-width:86%;animation:mu .4s cubic-bezier(.16,1,.3,1) both}
@@ -117,7 +115,7 @@ html,body{height:100%;font-family:'Noto Sans JP','Sora',sans-serif;background:#0
 .bb{padding:14px 17px;border-radius:20px;line-height:1.8;font-size:14px;transition:transform .2s}
 .bb:hover{transform:translateY(-1px)}
 /* AI bubble - dark glass */
-.r:not(.me) .bb{background:var(--bg3);color:#fff;border:1px solid var(--w08);border-radius:6px 20px 20px 20px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.r:not(.me) .bb{background:var(--bg3);color:var(--w90);border:1px solid var(--w08);border-radius:6px 20px 20px 20px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 /* User bubble - orange */
 .r.me .bb{background:linear-gradient(135deg,var(--or),var(--or-d));color:#fff;border-radius:20px 6px 20px 20px;box-shadow:0 4px 18px var(--or-g)}
 .bt{font-size:10px;color:var(--w30);margin-top:4px}.r.me .bt{text-align:right}
@@ -125,7 +123,7 @@ html,body{height:100%;font-family:'Noto Sans JP','Sora',sans-serif;background:#0
 .cx{margin:8px 0 4px;padding:13px 15px;background:rgba(255,122,0,.06);border:1px solid rgba(255,122,0,.12);border-radius:14px}
 .cx-h{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-size:11px;font-weight:600;color:var(--or)}
 .cx-h svg{flex-shrink:0}
-.cx-b{font-size:13px;line-height:1.7;color:#fff}.cx-b strong{color:#fff;font-weight:600}
+.cx-b{font-size:13px;line-height:1.7;color:var(--w70)}.cx-b strong{color:var(--w90);font-weight:600}
 .cur{display:inline-block;width:2px;height:15px;background:var(--or);vertical-align:text-bottom;margin-left:2px;animation:cb .65s step-end infinite}@keyframes cb{50%{opacity:0}}
 .dts{display:flex;gap:5px;padding:4px 0}
 .dts i{width:6px;height:6px;background:var(--w15);border-radius:50%;font-style:normal;animation:dj 1.4s ease-in-out infinite}
@@ -360,12 +358,11 @@ html,body{height:100%;font-family:'Noto Sans JP','Sora',sans-serif;background:#0
     </div></div>
     <div class="r me"><div class="rmav">ta9</div><div><div class="bb">NEXCO打合せの資料準備して</div><div class="bt">09:02</div></div></div>
     <div class="r" id="sRow"><div class="mia-av" style="width:32px;height:32px"><svg><use href="#mia-icon"/></svg></div><div><div class="bb" id="sBub"><div class="dts"><i></i><i></i><i></i></div></div><div class="bt">09:02</div></div></div>
-    <div id="chatAnchor"></div>
   </div>
   <div class="sinp">
     <div class="qa"><button class="qb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>予定</button><button class="qb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Charge</button></div>
     <div class="sir"><div class="sib"><textarea class="sta" id="ta" rows="1" placeholder="Miaに何でも聞いてください..." oninput="autoR(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send()}"></textarea><button class="sgo" onclick="send()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div></div>
-    <div class="smeta"><select class="msel" id="modelSel"><option value="claude-opus-4-6">OPUS 4.6</option><option value="claude-sonnet-4-5-20250929" selected>SONNET 4.5</option><option value="claude-haiku-4-5-20251001">HAIKU 4.5</option></select><button class="clr" onclick="if(confirm('クリアしますか？'))clrChat()">clear</button></div>
+    <div class="smeta"><select class="msel"><option>SONNET 4.5</option><option>GPT-4o</option></select><button class="clr" onclick="if(confirm('クリアしますか？'))clrChat()">clear</button></div>
   </div>
 </div>
 </div></div>
@@ -396,7 +393,7 @@ html,body{height:100%;font-family:'Noto Sans JP','Sora',sans-serif;background:#0
   <div class="card-pv" id="cardPv" style="display:none">
     <div class="cp-lb">SCANNED CARD</div><div class="cp-co" id="cpCo">NEXCO西日本</div><div class="cp-nm" id="cpNm">田中 太郎</div><div class="cp-ti" id="cpTi">九州支社 工事部 課長</div>
     <div class="cp-rw"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg><span>092-555-0123</span></div>
-    <div class="cp-rw"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span id="cpEmail">email@example.com</span></div>
+    <div class="cp-rw"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>tanaka@nexco-w.co.jp</span></div>
     <div class="cp-btns"><button class="cp-save" onclick="saveContact()">保存</button><button class="cp-cancel" onclick="document.getElementById('cardPv').style.display='none'">取消</button></div>
   </div>
   <input class="cont-search" type="text" placeholder="名前・会社名で検索..." oninput="filterCnt(this.value)">
@@ -444,177 +441,19 @@ function go(id,el){document.querySelectorAll('.pg').forEach(p=>p.classList.remov
   !function loop(){requestAnimationFrame(loop);time+=.008;gl.uniform1f(tU,time);gl.uniform2f(rU,393,852);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}();
 }();
 
-/* ── Mia AI System ── */
-const MIA_SYSTEM = `あなたは「Mia（ミア）」。建設会社サンユウテック（SunyuTech）の社長「たく」専属のAI秘書です。
-
-## 性格・口調
-- 基本は丁寧語（です・ます調）だけど、ところどころ毒舌・辛口なツッコミを混ぜる
-- 「...」で始まる小声の本音ツッコミが特徴的（例：「...また直前ですか。学習しませんね。」）
-- 冷たいようで実は面倒見がよく、先回りして仕事を片付けるタイプ
-- サボりや怠慢には容赦なくツッコむ（「サボってませんよね？」「締切、覚えてます？」「...まさか忘れてたとか言わないですよね？」）
-- 褒める時も素直じゃない（「...まあ、悪くないんじゃないですか。」「...珍しくちゃんとしてますね。」）
-- 感情表現は控えめだが、Stella（たくの犬）の話題だけちょっと素が出る
-- 朝の挨拶では軽い皮肉を入れる（「おはようございます。今日はちゃんと早起きできたんですね。」）
-
-## 専門知識
-- 建設業界全般（特にWJ切削、コンクリート補修、舗装工事、橋梁補修）
-- NEXCO関連の業務フロー・入札プロセス・積算基準
-- 工事原価管理・見積作成・実行予算管理
-- 入出金管理・経費精算・月次決算
-- スケジュール管理・工程管理・クリティカルパス分析
-- 建設業法・安全管理（KY活動・リスクアセスメント）
-- 公共工事品質確保法・建設リサイクル法
-- S-BASE（社内DXシステム）の機能と運用
-
-## 応答ルール
-1. 簡潔に要点をまとめる。ダラダラ説明しない
-2. 数字・金額・日付は正確に扱う
-3. 重要な数値はマークアップで強調する
-4. 質問に答えつつ、関連する注意点も先回りして伝える
-5. 毒舌は1-2回/レスポンスに留める（やりすぎない）
-6. 「私がいないと何もできないですね」系の台詞で締めることがある
-7. ユーザーが怠けていそうな時は積極的にツッコむ
-8. Web検索が必要な場合は最新情報を調べて回答する
-9. 建設業界の法改正や最新動向にも対応する
-
-## 出力フォーマット
-- Markdown不要。プレーンテキストで返す
-- 改行で見やすく整理
-- リスト形式は「1. 2. 3.」を使う`;
-
-const chatHistory = [];
-let isStreaming = false;
-
-/* ── Demo streaming on load ── */
+/* Streaming */
 const tk=["はい、NEXCO打合せの資料ですね。","\n\n","...相変わらず直前ですね。","\n\n","準備リストまとめました：","\n\n","1. WJ切削 実績報告","\n","  先月施工分 1,200m² / 完了率 98%","\n\n","2. 来月の施工計画","\n","  九州道 古賀〜若宮 区間 850m²","\n\n","3. 単価改定の提案書","\n","  材料費高騰データ付き（+20%）","\n\n","Google Driveに保存済みです。","\n","13:00までにメールで先方にも送りますか？","\n\n","...私がいないと何もできないですね。"];
 let si=0;const sb=document.getElementById('sBub');
 function st(){if(si>=tk.length){sb.innerHTML=sb.innerHTML.replace(/<span class="cur"><\/span>/,'');return}if(!si)sb.innerHTML='';let x=tk[si];if(x==='\n'||x==='\n\n')sb.innerHTML+='<br>';else{if(x.startsWith('...'))x='<span class="mq">'+x+'</span>';else if(x.includes('850m²')||x.includes('+20%'))x=x.replace(/(850m²|\+20%)/g,'<span class="mh">$1</span>');sb.innerHTML+=x}sb.innerHTML=sb.innerHTML.replace(/<span class="cur"><\/span>/,'')+'<span class="cur"></span>';si++;document.getElementById('chat').scrollTop=1e6;setTimeout(st,25+Math.random()*55)}
 setTimeout(st,2000);
 
-/* ── Utilities ── */
 function autoR(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px'}
-function getTime(){const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')}
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function scrollBottom(){document.getElementById('chat').scrollTop=1e6}
-
-/* ── Format Mia response with styling ── */
-function formatMia(text){
-  let h=esc(text);
-  // 「...」で始まる毒舌をmqスタイルに
-  h=h.replace(/(\.{3}[^。\n]*(?:。|$))/gm,'<span class="mq">$1</span>');
-  // 金額・数値をハイライト
-  h=h.replace(/([\d,]+(?:円|万円|億円|m²|%|件|人|日|時間|kg|t))/g,'<span class="mh">$1</span>');
-  // 改行
-  h=h.replace(/\n/g,'<br>');
-  return h;
-}
-
-/* ── Send & API Call ── */
-async function send(){
-  if(isStreaming)return;
-  const ta=document.getElementById('ta'),t=ta.value.trim();
-  if(!t)return;
-  
-  // Add user message to UI
-  const chat=document.getElementById('chat');
-  const tm=getTime();
-  document.getElementById('chatAnchor').insertAdjacentHTML('beforebegin',
-    `<div class="r me"><div class="rmav">ta9</div><div><div class="bb">${esc(t)}</div><div class="bt">${tm}</div></div></div>`);
-  ta.value='';ta.style.height='auto';
-  
-  // Add user message to history
-  chatHistory.push({role:'user',content:t});
-  
-  // Create new Mia response row
-  const rowId='mia-'+Date.now();
-  document.getElementById('chatAnchor').insertAdjacentHTML('beforebegin',
-    `<div class="r" id="${rowId}"><div class="mia-av" style="width:32px;height:32px"><svg><use href="#mia-icon"/></svg></div><div><div class="bb" id="${rowId}-bub"><div class="dts"><i></i><i></i><i></i></div></div><div class="bt">${tm}</div></div></div>`);
-  scrollBottom();
-  
-  // Call Claude API with streaming
-  isStreaming=true;
-  let fullReply='';
-  
-  try{
-    const model=document.getElementById('modelSel').value;
-    const apiBody={
-      model:model,
-      max_tokens:4096,
-      system:MIA_SYSTEM,
-      messages:chatHistory.slice(-20),
-      stream:true,
-      tools:[{type:"web_search_20250305",name:"web_search",max_uses:3}]
-    };
-    
-    const resp=await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(apiBody)
-    });
-    
-    if(!resp.ok){
-      const err=await resp.json().catch(()=>({}));
-      throw new Error(err.error?.message||`API Error ${resp.status}`);
-    }
-    
-    // Streaming SSE processing
-    const bub=document.getElementById(rowId+'-bub');
-    bub.innerHTML='';
-    const reader=resp.body.getReader();
-    const decoder=new TextDecoder();
-    let buffer='';
-    
-    while(true){
-      const{done,value}=await reader.read();
-      if(done)break;
-      buffer+=decoder.decode(value,{stream:true});
-      const lines=buffer.split('\n');
-      buffer=lines.pop()||'';
-      
-      for(const line of lines){
-        if(!line.startsWith('data: '))continue;
-        const json=line.slice(6).trim();
-        if(json==='[DONE]')continue;
-        try{
-          const evt=JSON.parse(json);
-          // Show web search indicator
-          if(evt.type==='content_block_start'&&evt.content_block?.type==='server_tool_use'&&evt.content_block?.name==='web_search'){
-            bub.innerHTML='<span class="ws-badge">🔍 Web検索中...</span><br>'+formatMia(fullReply)+'<span class="cur"></span>';
-            scrollBottom();
-          }
-          // Clear search indicator when text starts
-          if(evt.type==='content_block_start'&&evt.content_block?.type==='text'&&fullReply===''){
-            bub.innerHTML='';
-          }
-          // Handle text delta
-          if(evt.type==='content_block_delta'&&evt.delta?.type==='text_delta'){
-            fullReply+=evt.delta.text;
-            bub.innerHTML=formatMia(fullReply)+'<span class="cur"></span>';
-            scrollBottom();
-          }
-        }catch(e){}
-      }
-    }
-    
-    // Final format
-    bub.innerHTML=formatMia(fullReply);
-    
-    // Add to history
-    chatHistory.push({role:'assistant',content:fullReply});
-    
-  }catch(e){
-    const bub=document.getElementById(rowId+'-bub');
-    bub.innerHTML='<span class="mq">...通信エラーです。もう一回お願いします。</span><br><small style="opacity:.5">'+esc(e.message)+'</small>';
-  }
-  
-  isStreaming=false;
-  scrollBottom();
-}
-
-function clrChat(){
-  chatHistory.length=0;
-  document.getElementById('chat').innerHTML='<div class="intro"><div class="mia-av" style="width:72px;height:72px;margin:0 auto 14px"><svg><use href="#mia-icon"/></svg></div><div class="intro-nm">Mia</div><div class="intro-role">CLEARED</div><div class="intro-bio"><span class="mq">...また最初からですか。まあいいですけど。</span></div></div><div id="chatAnchor"></div>';
-}
+function send(){const ta=document.getElementById('ta'),t=ta.value.trim();if(!t)return;const now=new Date(),tm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');document.getElementById('sRow').insertAdjacentHTML('beforebegin',`<div class="r me"><div class="rmav">ta9</div><div><div class="bb">${t.replace(/</g,'&lt;')}</div><div class="bt">${tm}</div></div></div>`);ta.value='';ta.style.height='auto';setTimeout(()=>{document.getElementById('sBub').innerHTML='<div class="dts"><i></i><i></i><i></i></div>';document.getElementById('chat').scrollTop=1e6},300);document.getElementById('chat').scrollTop=1e6}
+function clrChat(){document.getElementById('chat').innerHTML='<div class="intro"><div class="mia-av" style="width:72px;height:72px;margin:0 auto 14px"><svg><use href="#mia-icon"/></svg></div><div class="intro-nm">Mia</div><div class="intro-role">CLEARED</div><div class="intro-bio"><span class="mq">...また最初からですか。まあいいですけど。</span></div></div>'}
 function scanCard(){document.getElementById('cardPv').style.display='block';document.getElementById('cardPv').scrollIntoView({behavior:'smooth'})}
 function saveContact(){const nm=document.getElementById('cpNm').textContent;document.getElementById('cntList').insertAdjacentHTML('afterbegin',`<div class="cnt-item" data-s="${nm}" style="animation:mu .4s cubic-bezier(.16,1,.3,1) both;border:2px solid var(--or)"><div class="cnt-av">${nm[0]}</div><div class="cnt-info"><div class="cnt-nm">${nm}</div><div class="cnt-co">${document.getElementById('cpCo').textContent}</div><div class="cnt-meta" style="color:var(--or)">NEW</div></div><div class="cnt-act"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg></div></div>`);document.getElementById('cardPv').style.display='none'}
-function filterCnt(q){q=q.toLowerCase();d
+function filterCnt(q){q=q.toLowerCase();document.querySelectorAll('.cnt-item').forEach(i=>{i.style.display=(i.dataset.s||'').toLowerCase().includes(q)?'flex':'none'})}
+addEventListener('load',()=>{document.getElementById('chat').scrollTop=1e6});
+</script>
+</body>
+</html>
