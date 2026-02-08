@@ -223,7 +223,7 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.0-x86_64-linux-musl)
       racc (~> 1.4)
-    openai (0.43.0)
+    openai (0.45.0)
       base64
       cgi
       connection_pool
@@ -441,7 +441,7 @@ DEPENDENCIES
   importmap-rails
   jbuilder
   kamal
-  openai (~> 0.6)
+  openai (~> 0.45)
   pg (~> 1.1)
   propshaft
   puma (>= 5.0)
@@ -546,7 +546,7 @@ CHECKSUMS
   nokogiri (1.19.0-arm64-darwin) sha256=0811dfd936d5f6dd3f6d32ef790568bf29b2b7bead9ba68866847b33c9cf5810
   nokogiri (1.19.0-x86_64-linux-gnu) sha256=f482b95c713d60031d48c44ce14562f8d2ce31e3a9e8dd0ccb131e9e5a68b58c
   nokogiri (1.19.0-x86_64-linux-musl) sha256=1c4ca6b381622420073ce6043443af1d321e8ed93cc18b08e2666e5bd02ffae4
-  openai (0.43.0) sha256=55b90cdfe08b2f309e9321f54ddd51727657ab81f6c911665847a7407ac2cf06
+  openai (0.45.0) sha256=33251b8aec461d1ae8ab429181966a55241fb8c6b4acd356d124313d25d98ff1
   orm_adapter (0.5.0) sha256=aa5d0be5d540cbb46d3a93e88061f4ece6a25f6e97d6a47122beb84fe595e9b9
   ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
   parallel (1.27.0) sha256=4ac151e1806b755fb4e2dc2332cbf0e54f2e24ba821ff2d3dcf86bf6dc4ae130
